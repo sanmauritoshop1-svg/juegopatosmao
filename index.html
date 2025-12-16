@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cazador de Patos Antigravedad 🦆</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+
+    <!-- MediaPipe Hands & Drawing Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <div id="game-wrapper">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Webcam Feed (Hidden but processing) -->
+        <video id="input_video" style="display: none;"></video>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <header>
+                <div class="score-board">
+                    <span class="label">PUNTOS</span>
+                    <span id="score">0000</span>
+                </div>
+                <div class="level-board">
+                    <span class="label">NIVEL</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="ammo-board">
+                    <span class="label">PATOS</span>
+                    <span id="ducks-count">0/3</span>
+                </div>
+            </header>
+
+            <div id="status-display">Conectando Cámara...</div>
+
+            <div id="tutorial-overlay" class="active">
+                <h1>🦆 CAZADOR ANTIGRAVEDAD 🔫</h1>
+                <div class="guide">
+                    <div class="step">
+                        <span class="icon">🖐️</span>
+                        <p>Mano Abierta<br><strong>Apuntar / Liberar Patos</strong></p>
+                    </div>
+                    <div class="step">
+                        <span class="icon">✊</span>
+                        <p>Puño Cerrado<br><strong>DISPARAR!</strong></p>
+                    </div>
+                </div>
+                <button id="btn-start">COMENZAR CAZA</button>
+            </div>
+
+            <div id="level-complete-overlay" class="hidden">
+                <h2>¡NIVEL COMPLETADO!</h2>
+                <div class="stars" id="level-stars">⭐⭐⭐</div>
+                <button id="btn-next-level">SIGUIENTE NIVEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements (Synthesized in JS usually, but placeholders here if needed) -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
